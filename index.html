@@ -21,9 +21,8 @@ body{background:#e2e8f0;padding-bottom:100px}
 .progressFill{height:100%;background:#0F766E;width:33%;transition:.3s}
 .hero{background:linear-gradient(135deg,#042f2e,#0F766E);color:#fff;margin:0 14px 14px;border-radius:16px;padding:16px}
 .hero h2{font-size:19px;line-height:1.3}.hero p{font-size:12px;opacity:.9;margin:6px 0 0;line-height:1.5}
-.step{display:none;padding:0 14px;animation:fade .3s}
+.step{display:none;padding:0 14px}
 .step.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .stepTitle{font-size:11px;font-weight:800;color:#0F766E;background:#F0FDFA;display:inline-block;padding:5px 10px;border-radius:20px}
 .step h3{font-size:17px;margin:8px 0 4px}
 .step p{font-size:12px;color:#64748b;margin-bottom:12px;line-height:1.5}
@@ -234,7 +233,8 @@ var checklistData={
 function rp(n){return 'Rp '+n.toLocaleString('id-ID');}
 function totalHarga(){return hargaSekarang+biayaTransport;}
 function updateHarga(){
- document.getElementById('hargaLayanan').innerText=rp(hargaSekarang);
+ var el=document.getElementById('hargaLayanan'); if(!el) return;
+ el.innerText=rp(hargaSekarang);
  document.getElementById('hargaTransport').innerText=rp(biayaTransport);
  document.getElementById('labelLayanan').innerText=layananSekarang+' - '+kategoriDetail;
  document.getElementById('totalBayar').innerText=rp(totalHarga());
@@ -259,7 +259,8 @@ function pilihLayananBaru(el,nama){
  updateHarga();
 }
 function renderKategori(){
- document.getElementById('judulKategori').innerText='Pilih Kategori '+layananSekarang;
+ var judul=document.getElementById('judulKategori'); if(!judul) return;
+ judul.innerText='Pilih Kategori '+layananSekarang;
  var list=document.getElementById('kategoriList');list.innerHTML='';
  var arr=dataKategori[layananSekarang];
  for(var i=0;i<arr.length;i++){
@@ -338,7 +339,7 @@ function kirimKeWA(){
   var jemput=document.getElementById('lokasiJemput') ? document.getElementById('lokasiJemput').value||'-' : '-';
   var bayar=document.getElementById('metodeBayar') ? document.getElementById('metodeBayar').value : 'QRIS - Bayar ke Admin CEKINAJA';
   var mapsLink='https://www.google.com/maps/search/'+encodeURIComponent(lok+', '+kota+', Indonesia');
-  var mapsJemput=cara==='Datang Bareng Customer' ? '\nLink Maps Jemput: https://www.google.com/maps/search/'+encodeURIComponent(jemput+', '+kota+', Indonesia) : '';
+  var mapsJemput=cara==='Datang Bareng Customer' ? '\nLink Maps Jemput: https://www.google.com/maps/search/'+encodeURIComponent(jemput+', '+kota+', Indonesia') : '';
   var pesan='Halo CEKINAJA, order via Platform:\nNama: '+nama+'\nKota: '+kota+'\nLayanan: Cek '+layananSekarang+'\nKategori: '+kategoriDetail+'\nCara Cek: '+cara+'\nTitik Jemput: '+jemput+'\nLokasi Penjual: '+lok+'\nLink Maps Penjual: '+mapsLink+mapsJemput+'\nTanggal Cek: '+tgl+'\nJam Cek: '+jam+'\nDetail: '+det+'\nHarga Cek: '+rp(hargaSekarang)+'\nTransport: '+rp(biayaTransport)+'\nTotal: '+rp(totalHarga())+'\nPembayaran: '+bayar+'\nBukti bayar akan dikirim via WA ini.';
   window.open('https://wa.me/'+nomorAdminWA+'?text='+encodeURIComponent(pesan),'_blank');
 }
@@ -408,7 +409,8 @@ function kirimLaporanMitra(){
   alert('Laporan terkirim ke WA Admin! Lanjut kirim foto barang via WA yang terbuka ya.');
 }
 function renderChecklist(){
-  var layanan=document.getElementById('lapLayanan').value;
+  var el=document.getElementById('lapLayanan'); if(!el) return;
+  var layanan=el.value;
   var list=checklistData[layanan];
   var html='<h4 style="font-size:14px;margin:6px 0">Checklist '+layanan+' - Centang Satu-Satu</h4><p style="font-size:11px;color:#64748b;margin-bottom:8px">Pilih kondisi tiap item. Kalau ada yang Buruk, wajib foto kerusakannya.</p>';
   for(var i=0;i<list.length;i++){
@@ -489,11 +491,11 @@ function kirimPendaftaran(){
   sukses.innerHTML='<div style="font-size:48px">✅</div><h3>Pendaftaran Berhasil Via Web!</h3><p>Halo '+n+', data kamu + data bank sudah masuk ke sistem CEKINAJA.<br>Pembayaran nanti akan ditransfer ke:<br><b>'+bank+' - '+rek+'</b><br>Atas Nama: <b>'+namaRek+'</b><br><br>Admin akan verifikasi & hubungi kamu maksimal 1x24 jam.</p><button class="btn btn2" onclick="tutupFormDaftar()">Kembali ke Dashboard Tim Inspeksi</button>';
   sukses.scrollIntoView({behavior:'smooth'});
 }
-updateHarga();
-renderKategori();
-renderChecklist();
-tampilkanLaporanWeb();
-cekMitraTersimpan();
+try{updateHarga();}catch(e){console.log(e);}
+try{renderKategori();}catch(e){console.log(e);}
+try{renderChecklist();}catch(e){console.log(e);}
+try{tampilkanLaporanWeb();}catch(e){console.log(e);}
+try{cekMitraTersimpan();}catch(e){console.log(e);}
 </script>
 </body>
 </html>
