@@ -14,16 +14,13 @@ body{background:#e2e8f0;padding-bottom:100px}
 .modeSwitch{display:flex;background:#f1f5f9;margin:12px;border-radius:12px;padding:4px}
 .modeSwitch button{flex:1;border:none;padding:11px 6px;border-radius:9px;font-weight:800;cursor:pointer;background:transparent;color:#64748b;font-size:13px}
 .modeSwitch button.active{background:#0F766E;color:#fff}
-/* PROGRESS BAR */
 .progress{margin:0 14px 14px}
 .progressTop{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#64748b;margin-bottom:6px}
 .progressTop span.active{color:#0F766E}
 .progressBar{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden}
 .progressFill{height:100%;background:#0F766E;width:33%;transition:.3s}
-/* HERO KECIL */
 .hero{background:linear-gradient(135deg,#042f2e,#0F766E);color:#fff;margin:0 14px 14px;border-radius:16px;padding:16px}
 .hero h2{font-size:19px;line-height:1.3}.hero p{font-size:12px;opacity:.9;margin:6px 0 0;line-height:1.5}
-/* STEP */
 .step{display:none;padding:0 14px;animation:fade .3s}
 .step.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -68,21 +65,16 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <body>
 <div class="app">
 <div class="topbar"><b>CEKIN<span>AJA</span> 📍</b><button class="btnKota" id="btnKota" onclick="pilihKota()">🇮🇩 Seluruh Indonesia ▼</button></div>
-
 <div class="modeSwitch">
 <button id="btnCustomer" class="active" onclick="gantiMode('customer')">🔍 MAU CEK BARANG</button>
 <button id="btnMitra" onclick="gantiMode('mitra')">💰 JADI MITRA - CUAN 80%</button>
 </div>
-
 <div id="mode-customer">
 <div class="hero"><h2>Booking Dulu,<br>Tim Langsung Meluncur!</h2><p>Beli bekas tanpa was-was. Tim datang ke penjual, kamu terima laporan lengkap.</p></div>
-
 <div class="progress">
 <div class="progressTop"><span id="p1" class="active">1. LAYANAN</span><span id="p2">2. KATEGORI</span><span id="p3">3. DATA ORDER</span></div>
 <div class="progressBar"><div class="progressFill" id="progressFill"></div></div>
 </div>
-
-<!-- LANGKAH 1: LAYANAN SAJA -->
 <div id="step1" class="step active">
 <span class="stepTitle">LANGKAH 1 DARI 3</span>
 <h3>Mau Cek Apa Hari Ini?</h3><p>Pilih dulu barang yang mau kamu cek. Harga sudah termasuk laporan lengkap foto + video.</p>
@@ -91,16 +83,12 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <div class="optCard" onclick="pilihLayananBaru(this,'Mobil')"><div class="ic">🚗</div><div class="optInfo"><b>Cek Mobil</b><small>Cek mesin, kaki-kaki, banjir, tabrakan • 90 Menit</small></div><div class="optPrice">Mulai<br>Rp 399rb</div></div>
 <div class="navStep"><button class="btn" onclick="showStep(2)">Lanjut Pilih Kategori →</button></div>
 </div>
-
-<!-- LANGKAH 2: KATEGORI SAJA -->
 <div id="step2" class="step">
 <span class="stepTitle">LANGKAH 2 DARI 3</span>
 <h3 id="judulKategori">Pilih Kategori HP</h3><p id="descKategori">Semakin mahal HP-nya, semakin detail pengecekannya.</p>
 <div id="kategoriList"></div>
 <div class="navStep"><button class="btn btn2" onclick="showStep(1)">← Kembali</button><button class="btn" onclick="showStep(3)">Lanjut ke Data Order →</button></div>
 </div>
-
-<!-- LANGKAH 3: DATA ORDER SAJA -->
 <div id="step3" class="step">
 <span class="stepTitle">LANGKAH 3 DARI 3</span>
 <h3>Data Order</h3><p>Lengkapi data ini. Tim akan meluncur setelah kamu booking via QRIS.</p>
@@ -130,10 +118,8 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <div id="tracking" class="hidden" style="background:#F0FDFA;padding:14px;border-radius:12px;margin-top:12px;text-align:center"><b id="statusText">Order Masuk Antrian</b><br><small>Admin sedang mencarikan Tim Inspeksi terverifikasi di kota kamu...</small><br><br><button class="btn btn2" onclick="kirimKeWA()">💬 Kirim ke WhatsApp Admin 📲</button></div>
 <div class="navStep"><button class="btn btn2" onclick="showStep(2)">← Kembali</button><button class="btn" onclick="kirimKeWA()">Booking via WA →</button></div>
 </div>
-
 <div class="stickySummary"><span id="summaryText">Kamu pilih: Cek HP - Entry</span><b id="summaryPrice">Rp 69.000</b></div>
 </div>
-
 <div id="mode-mitra" class="hidden">
 <div class="mitraCard">
 <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">👋 Halo, <b id="mitraNama">Tim Inspeksi Baru</b> <span id="mitraBadge" class="mitraBadge">Akun Belum Aktif</span></div>
@@ -158,19 +144,35 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <button class="btn btn2" onclick="tutupAktivasi()">Batal</button>
 </div>
 <div id="laporanMitraBox" class="formBox hidden">
-<h3>📋 Form Laporan Inspeksi</h3>
-<p>Isi setelah kamu selesai cek barang. Laporan ini akan masuk ke Admin.</p>
+<h3>📋 Laporan Inspeksi - Di Web</h3>
+<p>Checklist + foto wajib diisi di web ini. Data checklist langsung masuk ke Google Sheet Admin.</p>
+<label>Pilih Layanan *</label>
+<select id="lapLayanan" onchange="renderChecklist()"><option value="HP">📱 Cek HP</option><option value="Motor">🏍️ Cek Motor</option><option value="Mobil">🚗 Cek Mobil</option></select>
 <label>Nama Customer *</label><input id="lapCustomer" placeholder="Contoh: Budi">
-<label>Layanan / Barang *</label><input id="lapBarang" placeholder="Contoh: Avanza 2018 / iPhone 13">
-<label>Kondisi Mesin / Fungsi Utama *</label><select id="lapMesin"><option>Baik - Normal, tidak ada masalah</option><option>Cukup - Ada bunyi / lemot sedikit</option><option>Buruk - Perlu perbaikan segera</option></select>
-<label>Kondisi Body / Fisik *</label><select id="lapBody"><option>Baik - Mulus, tidak ada baret berarti</option><option>Cukup - Ada baret / lecet pemakaian</option><option>Buruk - Banyak baret / penyok / bekas repair</option></select>
-<label>Kondisi Kaki-kaki / Baterai *</label><select id="lapKaki"><option>Baik - Normal</option><option>Cukup - Perlu perhatian</option><option>Buruk - Perlu ganti / servis</option></select>
-<label>Kelistrikan / Layar *</label><select id="lapListrik"><option>Baik - Semua berfungsi</option><option>Cukup - Ada yang kurang berfungsi</option><option>Buruk - Banyak yang mati</option></select>
-<label>Bekas Banjir / Tabrakan? *</label><select id="lapBanjir"><option>Tidak ada indikasi banjir / tabrakan</option><option>Curiga bekas banjir</option><option>Curiga bekas tabrakan</option><option>Terindikasi banjir & tabrakan</option></select>
-<label>Rekomendasi *</label><select id="lapRekom"><option>✅ BELI - Kondisi bagus, harga wajar</option><option>⚠️ NEGO DULU - Minta turun harga karena ada PR</option><option>❌ JANGAN BELI - Risiko tinggi, banyak masalah</option></select>
+<label>Detail Barang *</label><input id="lapBarang" placeholder="Contoh: iPhone 13 / Avanza 2018">
+<div id="checklistBox" style="margin:12px 0"></div>
+<label>Foto Wajib - Langsung Dari Kamera HP *</label>
+<div style="background:#F0FDFA;border:1px dashed #0F766E;padding:12px;border-radius:12px;margin-bottom:10px">
+<p style="font-size:12px;line-height:1.5;margin-bottom:8px">HP: 6 foto • Motor: 8 foto • Mobil: 12 foto<br>Foto preview di web, checklist masuk Sheet.</p>
+<input type="file" id="lapFoto1" accept="image/*" capture="environment" onchange="previewFoto(this,'prev1')"><div id="prev1"></div>
+<input type="file" id="lapFoto2" accept="image/*" capture="environment" onchange="previewFoto(this,'prev2')" style="margin-top:8px"><div id="prev2"></div>
+<input type="file" id="lapFoto3" accept="image/*" capture="environment" onchange="previewFoto(this,'prev3')" style="margin-top:8px"><div id="prev3"></div>
+<input type="file" id="lapFoto4" accept="image/*" capture="environment" onchange="previewFoto(this,'prev4')" style="margin-top:8px"><div id="prev4"></div>
+<input type="file" id="lapFoto5" accept="image/*" capture="environment" onchange="previewFoto(this,'prev5')" style="margin-top:8px"><div id="prev5"></div>
+<input type="file" id="lapFoto6" accept="image/*" capture="environment" onchange="previewFoto(this,'prev6')" style="margin-top:8px"><div id="prev6"></div>
+<small style="font-size:11px;color:#64748b">Tips: Foto 1 = barang depan nyala, 2 = belakang, 3 = IMEI / No. Rangka, sisanya kerusakan kalau ada.</small>
+</div>
+<label>Rekomendasi Akhir *</label>
+<select id="lapRekom"><option>✅ BELI - Kondisi bagus, harga wajar</option><option>⚠️ NEGO DULU - Minta turun harga karena ada PR</option><option>❌ JANGAN BELI - Risiko tinggi, banyak masalah</option></select>
 <label>Catatan + Estimasi Biaya Perbaikan</label><textarea id="lapCatatan" rows="3" placeholder="Contoh: Ban depan tipis, estimasi ganti Rp 800rb."></textarea>
-<button class="btn" onclick="kirimLaporanMitra()">📤 KIRIM LAPORAN KE ADMIN →</button>
+<button class="btn" style="background:#0F766E" onclick="kirimLaporanWeb()">✅ SIMPAN LAPORAN DI WEB + SHEET →</button>
 <button class="btn btn2" onclick="tutupLaporanMitra()">Batal</button>
+<div id="hasilLaporanWeb" class="hidden" style="background:#F0FDFA;border:1px solid #99F6E4;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.6"></div>
+</div>
+<div id="riwayatLaporanBox" class="formBox">
+<h3>📂 Riwayat Laporan - Di Web</h3>
+<p>Semua laporan yang sudah dikirim mitra tersimpan di sini + di Google Sheet Admin.</p>
+<div id="listLaporanWeb"><p style="color:#64748b;font-size:13px">Belum ada laporan. Laporan pertama akan muncul di sini.</p></div>
 </div>
 <div id="daftar-mitra" class="formBox hidden">
 <h3>📝 Form Pendaftaran Tim Inspeksi</h3>
@@ -203,19 +205,17 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <button class="btn btn2" onclick="tutupFormDaftar()">Kembali ke Dashboard Tim Inspeksi</button>
 </div>
 </div>
-
 <div id="page-activity" class="hidden"><div style="padding:0 14px"><h3>Riwayat</h3><p>Belum ada riwayat order. Order pertama kamu akan muncul di sini.</p></div></div>
 <div id="page-profile" class="hidden"><div style="padding:20px 14px;text-align:center"><div style="font-size:60px">👤</div><h3>Akun Saya</h3><p style="color:#64748b;font-size:13px">Member CEKINAJA Indonesia • Platform Nasional<br>Semua komunikasi via Admin</p><button class="btn btn2" onclick="gantiMode('mitra')">💰 Pindah ke Mode Mitra - Cuan 80%</button><button class="btn" onclick="kirimKeWA()">💬 Chat Admin</button></div></div>
 </div>
-
 <div class="bottomNav">
 <button class="active" onclick="showPage('home',this)"><span>🏠</span>Beranda</button>
 <button onclick="showPage('activity',this)"><span>🧾</span>Aktivitas</button>
 <button onclick="kirimKeWA()"><span>💬</span>Chat WA</button>
 <button onclick="showPage('profile',this)"><span>👤</span>Akun</button>
 </div>
-
 <script>
+var GOOGLE_SHEET_URL='https://script.google.com/macros/s/AKfycby-uto28djpFmTZ9Si6SejeJr9X9CcKP5DSFTeEduWQv_P1O8vFzrKvsS0Zfs3LjavD2A/exec';
 var hargaSekarang=49000, layananSekarang='HP', kategoriDetail='Entry / Android Murah';
 var biayaTransport=20000;
 var mitraTersedia=false;
@@ -225,6 +225,11 @@ var dataKategori={
  'HP':[{nama:'Entry / Android Murah',desc:'Redmi, Infinix, Samsung A0x, Vivo Y, Oppo A',icon:'📱',harga:49000},{nama:'Mid-Range',desc:'Samsung A5x, Poco, Realme GT, Oppo Reno',icon:'📱',harga:99000},{nama:'Flagship / iPhone',desc:'iPhone, Samsung S Series, Pixel, iPhone Pro',icon:'🍎',harga:199000}],
  'Motor':[{nama:'Matic / Bebek',desc:'Beat, Vario, Mio, Supra, Jupiter, Revo',icon:'🛵',harga:99000},{nama:'Sport 150-250cc',desc:'CBR, R15, NMAX, Aerox, Vixion, GSX',icon:'🏍️',harga:199000},{nama:'Moge / Big Bike 250cc+',desc:'Ninja 250, CBR250RR, XMAX, Vespa GTS, Harley',icon:'🏍️',harga:299000}],
  'Mobil':[{nama:'LCGC / City Car',desc:'Avanza, Xpander, Brio, Agya, Sigra',icon:'🚗',harga:399000},{nama:'Medium / SUV',desc:'Innova, HR-V, CR-V, Veloz',icon:'🚙',harga:499000},{nama:'Premium / SUV Besar',desc:'Fortuner, Pajero Sport, Innova Reborn',icon:'🚘',harga:599000},{nama:'Luxury / Eropa',desc:'Alphard, BMW, Mercedes, Land Cruiser',icon:'🏎️',harga:699000}]
+};
+var checklistData={
+ 'HP':['IMEI dus = HP = SIM tray cocok','IMEI tidak terblokir / tidak bypass / iCloud bersih','Layar: tidak retak, tidak burn-in, tidak garis','Sentuhan: semua area responsif, tidak ghost touch','Baterai: tidak kembung, tidak boros, Health bagus','Sinyal: SIM 1, SIM 2, WiFi, Bluetooth, GPS normal','Kamera depan + belakang + flash normal','Speaker + Mic normal','Tombol power, volume, fingerprint normal','Port charger normal','Tidak bekas bongkar / baut dol / segel hilang','Sudah reset pabrik, tidak ada akun nyangkut','Performa: buka 3 aplikasi tidak lag / restart','Body: tidak penyok parah / bekas jatuh','Dus + charger original / sesuai'],
+ 'Motor':['No. Rangka = STNK = BPKB cocok','No. Mesin = STNK = BPKB cocok','Pajak hidup / cek tunggakan','BPKB asli, nama sesuai','Mesin dingin: suara halus, tidak ngebul, gampang hidup','Oli: warna normal, tidak rembes','Knalpot: tidak asap putih / hitam / biru','Tarikan gas responsif, tidak brebet','CVT / Rantai: tidak bunyi, tidak slip','Rangka: tidak bekas tabrakan / las ulang','Bekas banjir: tidak ada karat / lumpur di soket','Body: tidak pecah parah, baut lengkap','Lampu, sein, klakson, speedometer normal','Ban depan + belakang tebal, tidak retak','Rem depan + belakang pakem','Shock tidak bocor / jedug','Aki + kelistrikan normal','Test jalan 500m - 1km: stang lurus, tidak oleng'],
+ 'Mobil':['No. Rangka = STNK = BPKB cocok','No. Mesin = STNK = BPKB cocok','Pajak, blokir, faktur lengkap','Mesin dingin: suara halus, tidak getar, tidak ngebul','Oli mesin: tidak kecampur air (tidak coklat susu)','Air radiator: tidak berkarat / berminyak','Tidak ada rembesan mesin / transmisi / power steering','AC dingin, tidak bunyi, tidak bau','Transmisi: matic tidak jedug / manual kopling tidak slip','Cat: tidak dempul tebal / bekas tabrakan','Celah pintu / kap / bagasi rata','Bekas banjir: tidak karat di rel jok / lumpur / bau apek','Kaca: tidak retak, asli / bukan gantian','Ban 4 + serep tebal, tahun masih bagus','Test jalan: setir lurus, rem pakem, tidak bunyi gluduk','Shock, ball joint, power steering normal','Power window, central lock, spion elektrik normal','Interior: jok, plafon, dashboard tidak rusak parah','Odometer wajar (15rb - 20rb KM / tahun)','Lampu semua normal','Riwayat servis bengkel resmi ada','Ban serep + dongkrak + kunci lengkap']
 };
 function rp(n){return 'Rp '+n.toLocaleString('id-ID');}
 function totalHarga(){return hargaSekarang+biayaTransport;}
@@ -333,7 +338,7 @@ function kirimKeWA(){
   var jemput=document.getElementById('lokasiJemput') ? document.getElementById('lokasiJemput').value||'-' : '-';
   var bayar=document.getElementById('metodeBayar') ? document.getElementById('metodeBayar').value : 'QRIS - Bayar ke Admin CEKINAJA';
   var mapsLink='https://www.google.com/maps/search/'+encodeURIComponent(lok+', '+kota+', Indonesia');
-  var mapsJemput=cara==='Datang Bareng Customer' ? '\nLink Maps Jemput: https://www.google.com/maps/search/'+encodeURIComponent(jemput+', '+kota+', Indonesia') : '';
+  var mapsJemput=cara==='Datang Bareng Customer' ? '\nLink Maps Jemput: https://www.google.com/maps/search/'+encodeURIComponent(jemput+', '+kota+', Indonesia) : '';
   var pesan='Halo CEKINAJA, order via Platform:\nNama: '+nama+'\nKota: '+kota+'\nLayanan: Cek '+layananSekarang+'\nKategori: '+kategoriDetail+'\nCara Cek: '+cara+'\nTitik Jemput: '+jemput+'\nLokasi Penjual: '+lok+'\nLink Maps Penjual: '+mapsLink+mapsJemput+'\nTanggal Cek: '+tgl+'\nJam Cek: '+jam+'\nDetail: '+det+'\nHarga Cek: '+rp(hargaSekarang)+'\nTransport: '+rp(biayaTransport)+'\nTotal: '+rp(totalHarga())+'\nPembayaran: '+bayar+'\nBukti bayar akan dikirim via WA ini.';
   window.open('https://wa.me/'+nomorAdminWA+'?text='+encodeURIComponent(pesan),'_blank');
 }
@@ -391,12 +396,70 @@ function kirimLaporanMitra(){
   var namaMitra=document.getElementById('mitraNama').innerText||'Tim Inspeksi';
   var cust=document.getElementById('lapCustomer').value.trim(); var barang=document.getElementById('lapBarang').value.trim();
   if(!cust){alert('Isi Nama Customer dulu!');return;} if(!barang){alert('Isi Layanan / Barang dulu!');return;}
-  var mesin=document.getElementById('lapMesin').value; var body=document.getElementById('lapBody').value; var kaki=document.getElementById('lapKaki').value; var listrik=document.getElementById('lapListrik').value; var banjir=document.getElementById('lapBanjir').value; var rekom=document.getElementById('lapRekom').value; var cat=document.getElementById('lapCatatan').value||'-';
+  var mesin='-'; var body='-'; var kaki='-'; var listrik='-'; var banjir='-';
+  var e1=document.getElementById('lapMesin'); if(e1) mesin=e1.value;
+  var e2=document.getElementById('lapBody'); if(e2) body=e2.value;
+  var e3=document.getElementById('lapKaki'); if(e3) kaki=e3.value;
+  var e4=document.getElementById('lapListrik'); if(e4) listrik=e4.value;
+  var e5=document.getElementById('lapBanjir'); if(e5) banjir=e5.value;
+  var rekom=document.getElementById('lapRekom').value; var cat=document.getElementById('lapCatatan').value||'-';
   var pesan='📋 LAPORAN INSPEKSI CEKINAJA\n\nTim Inspeksi: '+namaMitra+'\nCustomer: '+cust+'\nBarang: '+barang+'\n\nMesin / Fungsi Utama: '+mesin+'\nBody / Fisik: '+body+'\nKaki-kaki / Baterai: '+kaki+'\nKelistrikan / Layar: '+listrik+'\nBanjir / Tabrakan: '+banjir+'\n\nRekomendasi: '+rekom+'\nCatatan: '+cat+'\n\nFoto menyusul via WA ini.';
   window.open('https://wa.me/'+nomorAdminWA+'?text='+encodeURIComponent(pesan),'_blank');
   alert('Laporan terkirim ke WA Admin! Lanjut kirim foto barang via WA yang terbuka ya.');
 }
-// === HANYA FUNGSI INI YANG DIUBAH: DAFTAR VIA WEB + BANK MITRA ===
+function renderChecklist(){
+  var layanan=document.getElementById('lapLayanan').value;
+  var list=checklistData[layanan];
+  var html='<h4 style="font-size:14px;margin:6px 0">Checklist '+layanan+' - Centang Satu-Satu</h4><p style="font-size:11px;color:#64748b;margin-bottom:8px">Pilih kondisi tiap item. Kalau ada yang Buruk, wajib foto kerusakannya.</p>';
+  for(var i=0;i<list.length;i++){
+    html+='<div style="display:flex;gap:8px;align-items:flex-start;background:#F8FAFC;padding:10px;border-radius:10px;margin-bottom:6px"><input type="checkbox" id="cek_'+i+'" style="width:20px;height:20px;margin-top:2px;flex-shrink:0"><div style="flex:1"><b style="font-size:13px;line-height:1.3;display:block">'+(i+1)+'. '+list[i]+'</b><select id="kondisi_'+i+'" style="margin:6px 0 0;padding:8px;font-size:12px"><option>✅ Baik</option><option>⚠️ Cukup</option><option>❌ Buruk</option></select></div></div>';
+  }
+  document.getElementById('checklistBox').innerHTML=html;
+}
+function previewFoto(input,prevId){
+  var file=input.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){document.getElementById(prevId).innerHTML='<img src="'+e.target.result+'" style="width:100%;border-radius:10px;margin-top:6px">';};
+  reader.readAsDataURL(file);
+}
+function kirimLaporanWeb(){
+  var cust=document.getElementById('lapCustomer').value.trim();
+  var barang=document.getElementById('lapBarang').value.trim();
+  if(!cust){alert('Isi Nama Customer dulu!');return;}
+  if(!barang){alert('Isi Detail Barang dulu!');return;}
+  var layanan=document.getElementById('lapLayanan').value;
+  var list=checklistData[layanan];
+  var hasil=[]; var burukCount=0;
+  for(var i=0;i<list.length;i++){
+    var cek=document.getElementById('cek_'+i).checked;
+    var kondisi=document.getElementById('kondisi_'+i).value;
+    if(kondisi.indexOf('Buruk')!==-1) burukCount++;
+    hasil.push({item:list[i],dicek:cek,kondisi:kondisi});
+  }
+  var fotoCount=0; for(var f=1;f<=6;f++){var inp=document.getElementById('lapFoto'+f); if(inp && inp.files.length>0) fotoCount++;}
+  if(fotoCount<3){alert('Upload minimal 3 foto dulu!');return;}
+  var rekom=document.getElementById('lapRekom').value;
+  var catatan=document.getElementById('lapCatatan').value||'-';
+  var dicekCount=hasil.filter(function(x){return x.dicek}).length;
+  var laporan={tanggal:new Date().toLocaleString('id-ID'),layanan:layanan,customer:cust,barang:barang,checklist:hasil,buruk:burukCount,fotoCount:fotoCount,rekomendasi:rekom,catatan:catatan,mitra:document.getElementById('mitraNama')?document.getElementById('mitraNama').innerText:'Mitra'};
+  try{var all=JSON.parse(localStorage.getItem('cekinaja_laporan')||'[]'); all.unshift(laporan); localStorage.setItem('cekinaja_laporan',JSON.stringify(all));}catch(e){}
+  fetch(GOOGLE_SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipe:'laporan',tanggal:laporan.tanggal,mitra:laporan.mitra,customer:cust,layanan:layanan,barang:barang,dicek:dicekCount,total:hasil.length,buruk:burukCount,rekomendasi:rekom,catatan:catatan,fotoCount:fotoCount,checklist:hasil})});
+  var hasilEl=document.getElementById('hasilLaporanWeb');
+  hasilEl.classList.remove('hidden');
+  hasilEl.innerHTML='✅ <b>Laporan Tersimpan Di Web + Google Sheet!</b><br>Customer: '+cust+'<br>Barang: '+barang+'<br>Checklist: '+dicekCount+' / '+hasil.length+' item<br>Item Buruk: '+burukCount+'<br>Foto: '+fotoCount+' foto<br>Rekomendasi: '+rekom+'<br><br>Admin bisa langsung lihat di Google Sheet CEKINAJA - Laporan.';
+  hasilEl.scrollIntoView({behavior:'smooth'});
+  tampilkanLaporanWeb();
+}
+function tampilkanLaporanWeb(){
+  try{
+    var all=JSON.parse(localStorage.getItem('cekinaja_laporan')||'[]');
+    var box=document.getElementById('listLaporanWeb'); if(!box) return;
+    if(all.length===0){box.innerHTML='<p style="color:#64748b;font-size:13px">Belum ada laporan.</p>'; return;}
+    var html='';
+    for(var i=0;i<all.length;i++){var l=all[i]; html+='<div style="background:#F8FAFC;border:1px solid #E2E8F0;padding:12px;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.5"><b>'+l.barang+'</b> • Cek '+l.layanan+'<br><small>'+l.tanggal+' • Customer: '+l.customer+' • Mitra: '+l.mitra+'</small><br>Checklist: '+l.checklist.filter(function(x){return x.dicek}).length+'/'+l.checklist.length+' dicek • Buruk: '+l.buruk+' • Foto: '+l.fotoCount+' foto<br><b>'+l.rekomendasi+'</b><br>Catatan: '+l.catatan+'</div>';}
+    box.innerHTML=html;
+  }catch(e){}
+}
 function kirimPendaftaran(){
   var n=document.getElementById('fNama').value.trim();
   var w=document.getElementById('fWA').value.trim();
@@ -419,6 +482,7 @@ function kirimPendaftaran(){
     list.push(data);
     localStorage.setItem('cekinaja_pendaftar',JSON.stringify(list));
   }catch(e){}
+  fetch(GOOGLE_SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipe:'mitra',tanggal:data.tanggal,nama:data.nama,wa:data.wa,kota:data.kota,ahli:data.ahli,bank:data.bank,rekening:data.rekening,namaRekening:data.namaRekening,nik4:data.nik4})});
   document.getElementById('daftar-mitra').classList.add('hidden');
   var sukses=document.getElementById('sukses-daftar');
   sukses.classList.remove('hidden');
@@ -427,6 +491,8 @@ function kirimPendaftaran(){
 }
 updateHarga();
 renderKategori();
+renderChecklist();
+tampilkanLaporanWeb();
 cekMitraTersimpan();
 </script>
 </body>
