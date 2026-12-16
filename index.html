@@ -7,16 +7,34 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#e2e8f0;padding-bottom:90px}
-.app{max-width:430px;margin:auto;background:#fff;min-height:100vh}
+.app{max-width:430px;margin:auto;background:#fff;min-height:100vh;overflow:hidden}
 .topbar{background:#16a34a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
 .topbar b{font-size:20px}.topbar b span{color:#fef08a}
 .btnKota{background:#fff;color:#16a34a;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;border:none}
 .modeSwitch{display:flex;background:#f1f5f9;margin:12px;border-radius:12px;padding:4px}
 .modeSwitch button{flex:1;border:none;padding:11px;border-radius:9px;font-weight:800;cursor:pointer;background:transparent;color:#64748b;font-size:14px}
 .modeSwitch button.active{background:#16a34a;color:#fff}
-.banner{background:linear-gradient(135deg,#052e16,#16a34a);color:#fff;margin:0 14px 14px;border-radius:16px;padding:18px}
-.banner h2{font-size:20px;line-height:1.3}.banner p{font-size:13px;opacity:.9;margin:8px 0}
-.banner button{background:#fff;color:#16a34a;border:none;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+
+/* SLIDER BARU - BIAR TIDAK RAMAI */
+.sliderWrap{position:relative;margin:0 14px 8px}
+.slider{position:relative;overflow:hidden;border-radius:16px}
+.slide{display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.banner{background:linear-gradient(135deg,#052e16,#16a34a);color:#fff;border-radius:16px;padding:22px 18px;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.banner h2{font-size:22px;line-height:1.3}.banner p{font-size:13px;opacity:.9;margin:10px 0 14px;line-height:1.5}
+.banner button{background:#fff;color:#16a34a;border:none;padding:11px 14px;border-radius:20px;font-weight:800;cursor:pointer;align-self:flex-start}
+.banner2{background:linear-gradient(135deg,#0f172a,#334155)}
+.banner3{background:linear-gradient(135deg,#166534,#22c55e)}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.dot{width:8px;height:8px;border-radius:20px;background:#cbd5e1;cursor:pointer;transition:.2s}
+.dot.active{width:24px;background:#16a34a}
+.slideNav{display:flex;gap:10px;margin:0 14px 14px}
+.slideNav button{flex:1;border:1px solid #e2e8f0;background:#fff;padding:11px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.slideNav button.primary{background:#16a34a;color:#fff;border-color:#16a34a}
+.stepLabel{font-size:11px;font-weight:800;letter-spacing:.5px;color:#16a34a;background:#f0fdf4;display:inline-block;padding:5px 10px;border-radius:20px;margin-bottom:8px}
+.slideCard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+
 .section{padding:0 14px}.section h3{font-size:15px;margin:14px 0 10px}
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .svc{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer}
@@ -53,6 +71,9 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 .kategoriInfo small{font-size:11px;color:#64748b;line-height:1.3;display:block}
 .kategoriHarga{font-weight:800;color:#16a34a;font-size:13px;white-space:nowrap}
 .platformNote{background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:10px;font-size:12px;line-height:1.5;color:#166534;margin-top:10px;text-align:center}
+.miniInfo{display:flex;gap:8px;margin-top:12px}
+.miniInfo div{flex:1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center;font-size:12px;line-height:1.4}
+.miniInfo b{display:block;font-size:13px}
 </style>
 </head>
 <body>
@@ -65,8 +86,35 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 </div>
 
 <div id="mode-customer">
-<div class="banner"><h2>Beli Bekas<br>Tanpa Was-Was.</h2><p>Inspeksi CEKINAJA datang ke penjual, kamu terima laporan lengkap.</p><button onclick="scrollToOrder()">Pesan Cek Sekarang →</button></div>
+<!-- SLIDER UTAMA -->
+<div class="sliderWrap">
+<div class="slider" id="mainSlider">
+<!-- SLIDE 1 - HERO -->
+<div class="slide active">
+<div class="banner"><span class="stepLabel" style="background:rgba(255,255,255,.2);color:#fff">✨ BOOKING DULU, TIM LANGSUNG MELUNCUR!</span><h2>Beli Bekas<br>Tanpa Was-Was.</h2><p>Booking dulu, tim datang ke penjual, kamu terima laporan lengkap foto + video.</p><button onclick="goSlide(1)">Pesan Cek Sekarang →</button></div>
+<div class="miniInfo"><div>📱<b>HP 49rb</b>30 Menit</div><div>🏍️<b>Motor 99rb</b>45 Menit</div><div>🚗<b>Mobil 399rb</b>90 Menit</div></div>
+</div>
+<!-- SLIDE 2 - CARA KERJA -->
+<div class="slide">
+<div class="banner banner2"><span class="stepLabel" style="background:#fef08a;color:#713f12">CARA KERJA - 4 LANGKAH</span><h2>Semudah<br>Pesan Ojek Online.</h2><p>1. Pilih layanan & isi data<br>2. Booking & bayar via QRIS<br>3. Tim meluncur ke penjual<br>4. Terima laporan lengkap</p><button onclick="goSlide(1)">Mulai Booking →</button></div>
+</div>
+<!-- SLIDE 3 - JAMINAN -->
+<div class="slide">
+<div class="banner banner3"><span class="stepLabel" style="background:#fff;color:#166534">🛡️ AMAN & TERPERCAYA</span><h2>Uang Aman,<br>Barang Dicek Detail.</h2><p>Pembayaran via Admin CEKINAJA. Diteruskan ke tim setelah laporan selesai & kamu konfirmasi.</p><button onclick="goSlide(2)">Isi Data Order →</button></div>
+</div>
+</div>
+<div class="dots" id="sliderDots"><div class="dot active" onclick="goSlide(0)"></div><div class="dot" onclick="goSlide(1)"></div><div class="dot" onclick="goSlide(2)"></div></div>
+</div>
+
+<div class="slideNav">
+<button onclick="prevSlide()">← Sebelumnya</button>
+<button class="primary" onclick="nextSlide()">Lanjut →</button>
+</div>
+
 <div class="section">
+<!-- SLIDE CONTENT 1: LAYANAN -->
+<div id="slideContent1" class="slideCard">
+<span class="stepLabel">LANGKAH 1 - PILIH LAYANAN</span>
 <h3>1. Pilih Layanan</h3>
 <div class="services">
 <div class="svc active" onclick="pilihLayanan(this,'HP',49000)"><div class="ic">📱</div><b>Cek HP</b><small>30 Menit</small><br><b style="color:#16a34a">Mulai Rp 49rb</b></div>
@@ -101,7 +149,12 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <div class="kategoriItem" onclick="pilihKategoriMobil(this,'Luxury / Eropa',699000)"><div class="kategoriIcon">🏎️</div><div class="kategoriInfo"><b>Luxury / Eropa</b><small>Alphard, BMW, Mercedes, Land Cruiser</small></div><div class="kategoriHarga">Rp 699rb</div></div>
 </div>
 </div>
+<button class="btn" onclick="goSlideContent(2)">Lanjut ke Data Order →</button>
+</div>
 
+<!-- SLIDE CONTENT 2: DATA ORDER -->
+<div id="slideContent2" class="slideCard hidden">
+<span class="stepLabel">LANGKAH 2 - DATA ORDER</span>
 <h3 id="order">2. Data Order</h3>
 <label>Nama Kamu</label><input id="namaCust" placeholder="Contoh: Budi">
 <label>Cara Cek *</label>
@@ -122,12 +175,14 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 <label>Jam Cek *</label><select id="jamCek"><option>09:00 WIB</option><option>10:00 WIB</option><option>11:00 WIB</option><option>13:00 WIB</option><option>14:00 WIB</option><option>15:00 WIB</option><option>16:00 WIB</option><option>Fleksibel / Atur via WA</option></select>
 <label>Kota Penjual *</label><select id="kotaCust" onchange="updateMapLabel()"><option>Jakarta</option><option>Surabaya</option><option>Bandung</option><option>Medan</option><option>Semarang</option><option>Yogyakarta</option><option>Makassar</option><option>Palembang</option><option>Denpasar - Bali</option><option>Jombang</option><option>Mojokerto</option><option>Kediri</option><option>Malang</option><option>Lainnya</option></select>
 <label>Pembayaran</label><select id="metodeBayar"><option>QRIS - Bayar ke Admin CEKINAJA</option></select>
-<small style="font-size:11px;color:#64748b;display:block;margin:-6px 0 10px">Pembayaran hanya via QRIS ke Admin CEKINAJA. Setelah bayar, kirim bukti ke WA Admin, baru Inspeksi berangkat. Tidak ada pembayaran cash di tempat.</small>
+<small style="font-size:11px;color:#64748b;display:block;margin:-6px 0 10px">Booking dulu via QRIS ke Admin CEKINAJA. Setelah booking, kirim bukti ke WA Admin, baru tim berangkat. Tidak ada pembayaran cash di tempat.</small>
 <div class="hargaBox"><div class="hargaRow"><span>Harga Cek <span id="labelLayanan">HP - Entry / Android Murah</span></span><b id="hargaLayanan">Rp 49.000</b></div><div class="hargaRow"><span>Transport Inspeksi</span><b id="hargaTransport">Rp 20.000</b></div><div class="hargaRow" style="border:none"><span><b>Total</b></span><b id="totalBayar" style="color:#16a34a;font-size:17px">Rp 69.000</b></div></div>
-<div class="platformNote">🛡️ Pembayaran via QRIS ke Admin CEKINAJA, diteruskan ke Tim Inspeksi setelah laporan selesai & kamu konfirmasi. Berlaku di seluruh Indonesia.</div>
+<div class="platformNote">🛡️ Booking via QRIS ke Admin CEKINAJA, diteruskan ke Tim Inspeksi setelah laporan selesai & kamu konfirmasi. Berlaku di seluruh Indonesia.</div>
 <button class="btn" onclick="cariInspector()">🔍 CARI TIM INSPEKSI TERDEKAT</button>
 <div id="hasilCari" class="hidden" style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.5">⏳ <b id="namaInspector">Belum Ada Tim Inspeksi Terdekat</b><br><small id="pesanMitra" style="color:#92400e">Order kamu sudah masuk antrian. Admin CEKINAJA sedang mencarikan Tim Inspeksi terverifikasi di kota kamu. Kamu akan dihubungi via WhatsApp maksimal 1x24 jam.</small><br><button class="btn" onclick="buatOrder()">📩 MASUKKAN KE ANTRIAN ORDER →</button></div>
 <div id="tracking" class="hidden" style="background:#f0fdf4;padding:14px;border-radius:12px;margin-top:12px;text-align:center"><b id="statusText">Order Masuk Antrian</b><br><small>Admin sedang mencarikan Tim Inspeksi terverifikasi di kota kamu...</small><br><br><button class="btn btn2" onclick="kirimKeWA()">💬 Kirim ke WhatsApp Admin 📲</button></div>
+<div style="display:flex;gap:10px;margin-top:12px"><button class="btn btn2" style="margin-top:0" onclick="goSlideContent(1)">← Kembali</button><button class="btn" style="margin-top:0" onclick="kirimKeWA()">Booking via WA →</button></div>
+</div>
 </div>
 </div>
 
@@ -211,8 +266,14 @@ label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
 var hargaSekarang=49000, layananSekarang='HP', kategoriDetail='Entry / Android Murah';
 var biayaTransport=20000;
 var mitraTersedia=false;
-var nomorAdminWA='6285745350039';
+var nomorAdminWA='6285869438897';
 var KODE_AKTIVASI='CEKIN-AKTIF';
+// === SLIDER BARU - TIDAK MENGUBAH FUNGSI LAMA ===
+var slideIndex=0;
+function goSlide(n){var s=document.querySelectorAll('#mainSlider .slide');var d=document.querySelectorAll('#sliderDots .dot');if(n<0)n=0;if(n>=s.length)n=s.length-1;slideIndex=n;for(var i=0;i<s.length;i++){s[i].classList.remove('active');d[i].classList.remove('active');}s[slideIndex].classList.add('active');d[slideIndex].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function nextSlide(){goSlide(slideIndex+1);if(slideIndex===1)goSlideContent(1);if(slideIndex===2)goSlideContent(2);}
+function prevSlide(){goSlide(slideIndex-1);}
+function goSlideContent(n){document.getElementById('slideContent1').classList.add('hidden');document.getElementById('slideContent2').classList.add('hidden');if(n===1)document.getElementById('slideContent1').classList.remove('hidden');if(n===2)document.getElementById('slideContent2').classList.remove('hidden');var el=document.getElementById(n===1?'slideContent1':'slideContent2');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function rp(n){return 'Rp '+n.toLocaleString('id-ID');}
 function totalHarga(){return hargaSekarang+biayaTransport;}
 function updateHarga(){document.getElementById('hargaLayanan').innerText=rp(hargaSekarang);document.getElementById('hargaTransport').innerText=rp(biayaTransport);document.getElementById('labelLayanan').innerText=layananSekarang+' - '+kategoriDetail;document.getElementById('totalBayar').innerText=rp(totalHarga());}
@@ -246,7 +307,7 @@ function gantiMode(mode){
   else{document.getElementById('btnMitra').classList.add('active');document.getElementById('mode-mitra').classList.remove('hidden');}
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function scrollToOrder(){document.getElementById('order').scrollIntoView({behavior:'smooth'});}
+function scrollToOrder(){goSlideContent(2);}
 function resetKategori(boxId){
   var box=document.getElementById(boxId); if(!box) return;
   var items=box.querySelectorAll('.kategoriItem'); for(var i=0;i<items.length;i++){items[i].classList.remove('active');} if(items[0]) items[0].classList.add('active');
